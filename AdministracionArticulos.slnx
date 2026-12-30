@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="dominio/dominio.csproj" Id="03c8c2d0-8b55-4f24-b5f0-33d16aa06de3" />
+  <Project Path="frmPrincipal/winforms-app.csproj" Id="3a89bbba-c9c4-46e5-a381-3fc95e1790b9" />
+  <Project Path="negocio/negocio.csproj" Id="28af109e-03ca-4a8e-b1ad-f71e68543a5c" />
+</Solution>

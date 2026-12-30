@@ -1,0 +1,148 @@
+﻿using dominio;
+using negocio;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.IO;
+using System.Configuration;
+
+
+namespace frmPrincipal
+{
+    public partial class frmAgregarArticulo : Form
+    {
+
+        private Articulo articulo = null;
+        private OpenFileDialog archivo = null;
+        public frmAgregarArticulo()
+        {
+            InitializeComponent();
+        }
+
+        public frmAgregarArticulo(Articulo articulo) 
+        {
+            InitializeComponent();
+            this.articulo = articulo;
+        }
+
+        private void frmAgregarArticulo_Load(object sender, EventArgs e)
+        {
+            CategoriaNegocio negocio = new CategoriaNegocio();
+            MarcaNegocio negociomarca = new MarcaNegocio();
+            try
+            {
+                cboCategoria.DataSource = negocio.listar();
+                cboCategoria.ValueMember = "Id";
+                cboCategoria.DisplayMember = "Descripcion";
+
+                cboMarca.DataSource = negociomarca.listar();
+                cboMarca.ValueMember = "Id";
+                cboMarca.DisplayMember = "Descripcion";
+
+            }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show(ex.ToString());
+            }
+            
+        }
+
+        private void gbxAgregarArticulo_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnCancelar_Click(object sender, EventArgs e)
+        {
+            Close();    
+        }
+
+        private void btnAgregar_Click(object sender, EventArgs e)
+        {
+            ArticuloNegocio negocio = new ArticuloNegocio();
+
+            try
+            {
+                if (txtCodigo.Text != "")
+                {
+                    if (articulo == null)
+                        articulo = new Articulo();
+
+
+                    articulo.Codigo = txtCodigo.Text;
+                    articulo.Nombre = txtNombre.Text;
+                    articulo.Descripcion = txtDescripcion.Text;
+                    articulo.Precio = decimal.Parse(txtPrecio.Text);
+                    articulo.Imagen = txtImagen.Text;
+                    articulo.Categoria = (Categoria)cboCategoria.SelectedItem;
+                    articulo.Marca = (Marca)cboMarca.SelectedItem;
+
+                    negocio.agregar(articulo);
+                    MessageBox.Show("Agegado exitosamente");
+
+
+
+
+                    Close();
+                }
+                else
+                    MessageBox.Show("El campo Codigo no puede estar vacio");
+
+            }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show(ex.ToString());
+            }
+            finally 
+            {
+                
+            }
+
+
+        }
+
+        private void txtImagen_Leave(object sender, EventArgs e)
+        {
+            cargarImagen(txtImagen.Text);
+        }
+
+        private void cargarImagen(string imagen) 
+        {
+            try
+            {
+                pbxArticulo.Load(imagen);
+            }
+            catch (Exception)
+            {
+                pbxArticulo.Load("https://img.magnific.com/vector-premium/icono-marcador-posicion-imagen_990473-9495.jpg?semt=ais_hybrid&w=740&q=80");
+            }
+        }
+
+        private void btnImagenLocal_Click(object sender, EventArgs e)
+        {
+            archivo = new OpenFileDialog();
+            archivo.Filter = "jpg|*.jpg;|png|*.png";
+
+            if (archivo.ShowDialog() == DialogResult.OK) 
+            {
+                txtImagen.Text = archivo.FileName;
+                cargarImagen(archivo.FileName);
+
+                // File.Copy(archivo.FileName, ConfigurationManager.);
+            }
+        }
+
+        private void frmAgregarArticulo_Leave(object sender, EventArgs e)
+        {
+          
+        }
+    }
+}
