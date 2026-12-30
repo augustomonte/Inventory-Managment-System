@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
 using System.Configuration;
+using System.Runtime.CompilerServices;
 
 
 namespace frmPrincipal
@@ -40,10 +41,22 @@ namespace frmPrincipal
                 cboCategoria.DataSource = negocio.listar();
                 cboCategoria.ValueMember = "Id";
                 cboCategoria.DisplayMember = "Descripcion";
-
                 cboMarca.DataSource = negociomarca.listar();
                 cboMarca.ValueMember = "Id";
                 cboMarca.DisplayMember = "Descripcion";
+
+                if (articulo != null) 
+                {
+                    txtCodigo.Text = articulo.Codigo;
+                    txtNombre.Text = articulo.Nombre;
+                    txtDescripcion.Text = articulo.Descripcion;
+                    txtPrecio.Text = articulo.Precio.ToString();
+                    txtImagen.Text = articulo.Imagen;
+                    cargarImagen(txtImagen.Text);
+                    cboCategoria.SelectedValue = articulo.Categoria.Id;
+                    cboMarca.SelectedValue = articulo.Marca.Id;
+
+                }
 
             }
             catch (Exception ex)
