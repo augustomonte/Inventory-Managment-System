@@ -16,6 +16,7 @@ namespace frmPrincipal
     {
 
         private List<Articulo> listaArticulos;
+        private bool soloLectura = false;
 
         public frmPrincipal()
         {
@@ -93,6 +94,21 @@ namespace frmPrincipal
             seleccionado = (Articulo)dgvArticulos.CurrentRow.DataBoundItem;
 
             frmAgregarArticulo ventana = new frmAgregarArticulo(seleccionado);
+            ventana.MdiParent = this;
+            ventana.FormClosed += (s, ev) => cargar();
+            ventana.Show();
+        }
+
+        private void dgvArticulos_CellContentDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+        }
+
+        private void dgvArticulos_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            Articulo seleccionado;
+            seleccionado = (Articulo)dgvArticulos.CurrentRow.DataBoundItem;
+
+            frmAgregarArticulo ventana = new frmAgregarArticulo(seleccionado, true);
             ventana.MdiParent = this;
             ventana.FormClosed += (s, ev) => cargar();
             ventana.Show();

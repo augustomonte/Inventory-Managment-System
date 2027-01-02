@@ -109,6 +109,19 @@ namespace negocio
             }
             
         }
+
+        public void detalle(Articulo articulo) 
+        {
+            AccesoDatos datos = new AccesoDatos();
+
+            datos.setearConsulta("select Codigo, Nombre, Descripcion, Precio, ImagenUrl, IdCategoria, IdMarca from ARTICULOS where id = @id and IdCategoria = @idCategoria and IdMarca = @idMarca");
+            datos.setearParametro("@id", articulo.Id);
+            datos.setearParametro("@idCategoria", articulo.Categoria.Id);
+            datos.setearParametro("idMarca", articulo.Marca.Id);
+
+            datos.ejecutarLectura();
+        
+        }
         
 
     }

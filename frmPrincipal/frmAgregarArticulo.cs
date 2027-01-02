@@ -21,15 +21,17 @@ namespace frmPrincipal
 
         private Articulo articulo = null;
         private OpenFileDialog archivo = null;
+        private bool soloLectura = false;
         public frmAgregarArticulo()
         {
             InitializeComponent();
         }
 
-        public frmAgregarArticulo(Articulo articulo) 
+        public frmAgregarArticulo(Articulo articulo, bool soloLectura = false) 
         {
             InitializeComponent();
             this.articulo = articulo;
+            this.soloLectura = soloLectura;
         }
 
         private void frmAgregarArticulo_Load(object sender, EventArgs e)
@@ -47,15 +49,45 @@ namespace frmPrincipal
 
                 if (articulo != null) 
                 {
-                    txtCodigo.Text = articulo.Codigo;
-                    txtNombre.Text = articulo.Nombre;
-                    txtDescripcion.Text = articulo.Descripcion;
-                    txtPrecio.Text = articulo.Precio.ToString();
-                    txtImagen.Text = articulo.Imagen;
-                    cargarImagen(txtImagen.Text);
-                    cboCategoria.SelectedValue = articulo.Categoria.Id;
-                    cboMarca.SelectedValue = articulo.Marca.Id;
+                    if (soloLectura)
+                    {
+                        gbxAgregarArticulo.Text = "Detalle Articulo";
+                        btnAgregar.Visible = false;
+                        btnImagenLocal.Visible = false;
+                        lblImagen.Visible = false;
+                        txtImagen.Visible = false;
 
+                        txtCodigo.Text = articulo.Codigo;
+                        txtCodigo.ReadOnly = true;
+                        txtNombre.Text = articulo.Nombre;
+                        txtNombre.ReadOnly = true;
+                        txtDescripcion.Text = articulo.Descripcion;
+                        txtDescripcion.ReadOnly = true;
+                        txtPrecio.Text = articulo.Precio.ToString();
+                        txtPrecio.ReadOnly = true;
+                        txtImagen.Text = articulo.Imagen;
+                        txtImagen.ReadOnly = true;
+                        cargarImagen(txtImagen.Text);
+                        cboCategoria.SelectedValue = articulo.Categoria.Id;
+                        cboCategoria.Enabled = false;
+                        cboMarca.SelectedValue = articulo.Marca.Id;
+                        cboMarca.Enabled = false;
+                    }
+                    else 
+                    {
+                        gbxAgregarArticulo.Text = "Modificar Articulo";
+                        btnAgregar.Text = "Modificar";
+
+                        txtCodigo.Text = articulo.Codigo;
+                        txtNombre.Text = articulo.Nombre;
+                        txtDescripcion.Text = articulo.Descripcion;
+                        txtPrecio.Text = articulo.Precio.ToString();
+                        txtImagen.Text = articulo.Imagen;
+                        cargarImagen(txtImagen.Text);
+                        cboCategoria.SelectedValue = articulo.Categoria.Id;
+                        cboMarca.SelectedValue = articulo.Marca.Id;
+                    }
+                    
                 }
 
             }
@@ -88,7 +120,6 @@ namespace frmPrincipal
                     if (articulo == null)
                         articulo = new Articulo();
 
-
                     articulo.Codigo = txtCodigo.Text;
                     articulo.Nombre = txtNombre.Text;
                     articulo.Descripcion = txtDescripcion.Text;
@@ -97,11 +128,16 @@ namespace frmPrincipal
                     articulo.Categoria = (Categoria)cboCategoria.SelectedItem;
                     articulo.Marca = (Marca)cboMarca.SelectedItem;
 
-                    negocio.agregar(articulo);
-                    MessageBox.Show("Agegado exitosamente");
-
-
-
+                    if (articulo.Id != 0)
+                    {
+                        negocio.modificar(articulo);
+                        MessageBox.Show("Modificado con exito!");
+                    }
+                    else 
+                    {
+                        negocio.agregar(articulo);
+                        MessageBox.Show("Agegado exitosamente");
+                    }
 
                     Close();
                 }

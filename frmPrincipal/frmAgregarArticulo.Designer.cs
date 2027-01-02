@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.gbxAgregarArticulo = new System.Windows.Forms.GroupBox();
+            this.btnImagenLocal = new System.Windows.Forms.Button();
             this.btnCancelar = new System.Windows.Forms.Button();
             this.btnAgregar = new System.Windows.Forms.Button();
             this.lblPrecio = new System.Windows.Forms.Label();
@@ -46,7 +47,6 @@
             this.txtImagen = new System.Windows.Forms.TextBox();
             this.lblImagen = new System.Windows.Forms.Label();
             this.pbxArticulo = new System.Windows.Forms.PictureBox();
-            this.btnImagenLocal = new System.Windows.Forms.Button();
             this.gbxAgregarArticulo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pbxArticulo)).BeginInit();
             this.SuspendLayout();
@@ -80,13 +80,24 @@
             this.gbxAgregarArticulo.Text = "Agregar Articulo";
             this.gbxAgregarArticulo.Enter += new System.EventHandler(this.gbxAgregarArticulo_Enter);
             // 
+            // btnImagenLocal
+            // 
+            this.btnImagenLocal.AutoSize = true;
+            this.btnImagenLocal.Location = new System.Drawing.Point(391, 238);
+            this.btnImagenLocal.Name = "btnImagenLocal";
+            this.btnImagenLocal.Size = new System.Drawing.Size(29, 30);
+            this.btnImagenLocal.TabIndex = 16;
+            this.btnImagenLocal.Text = "+";
+            this.btnImagenLocal.UseVisualStyleBackColor = true;
+            this.btnImagenLocal.Click += new System.EventHandler(this.btnImagenLocal_Click);
+            // 
             // btnCancelar
             // 
             this.btnCancelar.AutoSize = true;
             this.btnCancelar.Location = new System.Drawing.Point(220, 354);
             this.btnCancelar.Name = "btnCancelar";
             this.btnCancelar.Size = new System.Drawing.Size(97, 31);
-            this.btnCancelar.TabIndex = 1;
+            this.btnCancelar.TabIndex = 7;
             this.btnCancelar.Text = "Cancelar";
             this.btnCancelar.UseVisualStyleBackColor = true;
             this.btnCancelar.Click += new System.EventHandler(this.btnCancelar_Click);
@@ -97,7 +108,7 @@
             this.btnAgregar.Location = new System.Drawing.Point(98, 354);
             this.btnAgregar.Name = "btnAgregar";
             this.btnAgregar.Size = new System.Drawing.Size(97, 31);
-            this.btnAgregar.TabIndex = 2;
+            this.btnAgregar.TabIndex = 6;
             this.btnAgregar.Text = "Agregar";
             this.btnAgregar.UseVisualStyleBackColor = true;
             this.btnAgregar.Click += new System.EventHandler(this.btnAgregar_Click);
@@ -120,7 +131,7 @@
             this.cboCategoria.Location = new System.Drawing.Point(204, 258);
             this.cboCategoria.Name = "cboCategoria";
             this.cboCategoria.Size = new System.Drawing.Size(127, 28);
-            this.cboCategoria.TabIndex = 14;
+            this.cboCategoria.TabIndex = 4;
             // 
             // cboMarca
             // 
@@ -129,14 +140,14 @@
             this.cboMarca.Location = new System.Drawing.Point(204, 309);
             this.cboMarca.Name = "cboMarca";
             this.cboMarca.Size = new System.Drawing.Size(127, 28);
-            this.cboMarca.TabIndex = 13;
+            this.cboMarca.TabIndex = 5;
             // 
             // txtPrecio
             // 
             this.txtPrecio.Location = new System.Drawing.Point(10, 258);
             this.txtPrecio.Name = "txtPrecio";
             this.txtPrecio.Size = new System.Drawing.Size(110, 26);
-            this.txtPrecio.TabIndex = 12;
+            this.txtPrecio.TabIndex = 3;
             // 
             // lblMarca
             // 
@@ -165,21 +176,21 @@
             this.txtDescripcion.Location = new System.Drawing.Point(10, 198);
             this.txtDescripcion.Name = "txtDescripcion";
             this.txtDescripcion.Size = new System.Drawing.Size(180, 26);
-            this.txtDescripcion.TabIndex = 9;
+            this.txtDescripcion.TabIndex = 2;
             // 
             // txtCodigo
             // 
             this.txtCodigo.Location = new System.Drawing.Point(10, 62);
             this.txtCodigo.Name = "txtCodigo";
             this.txtCodigo.Size = new System.Drawing.Size(180, 26);
-            this.txtCodigo.TabIndex = 7;
+            this.txtCodigo.TabIndex = 0;
             // 
             // txtNombre
             // 
             this.txtNombre.Location = new System.Drawing.Point(10, 129);
             this.txtNombre.Name = "txtNombre";
             this.txtNombre.Size = new System.Drawing.Size(180, 26);
-            this.txtNombre.TabIndex = 6;
+            this.txtNombre.TabIndex = 1;
             // 
             // lblCodigo
             // 
@@ -239,20 +250,9 @@
             this.pbxArticulo.Location = new System.Drawing.Point(204, 13);
             this.pbxArticulo.Name = "pbxArticulo";
             this.pbxArticulo.Size = new System.Drawing.Size(216, 173);
-            this.pbxArticulo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pbxArticulo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pbxArticulo.TabIndex = 0;
             this.pbxArticulo.TabStop = false;
-            // 
-            // btnImagenLocal
-            // 
-            this.btnImagenLocal.AutoSize = true;
-            this.btnImagenLocal.Location = new System.Drawing.Point(391, 238);
-            this.btnImagenLocal.Name = "btnImagenLocal";
-            this.btnImagenLocal.Size = new System.Drawing.Size(29, 30);
-            this.btnImagenLocal.TabIndex = 16;
-            this.btnImagenLocal.Text = "+";
-            this.btnImagenLocal.UseVisualStyleBackColor = true;
-            this.btnImagenLocal.Click += new System.EventHandler(this.btnImagenLocal_Click);
             // 
             // frmAgregarArticulo
             // 
